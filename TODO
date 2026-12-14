@@ -1,0 +1,20 @@
+Birinchi git ga repo joylash 
+
+git init 
+
+--------------------------------------------------------------------------------
+
+bizdi codelarimizni barchasini git ga qoshadi 
+git add .
+
+git commit qilish yani qanday ozgarish boyicha ozimiz qisqa tavsif berishimiz
+git commit -m "commit"
+
+qaysi barnch ga push qilishimiz
+git branch -M main
+
+git ga push qilish va qays proekt uchun aynan
+git remote add origin https://github.com/krv006/Agrobank_Git.git
+
+va osha main branchga barcha code larni yuborish
+git push -u origin main
