@@ -1,0 +1,45 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Narx Indeks — marketplace narxlarini solishtiring{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-page="{% block page %}{% endblock %}">
+  <div class="topbar">
+    <div class="container">
+      <span>📍 Toshkent · Uzum, OLX, Olcha, Wildberries, Yandex Market, Chakana narxlari bir joyda</span>
+      <span><a href="/api/docs/">API (Swagger)</a> ·<a href="/admin/">Admin</a></span>
+    </div>
+  </div>
+  <header class="main">
+    <div class="container">
+      <a href="/" class="logo"><span class="logo-mark">N%</span><span>Narx Indeks<small>narxlarni solishtiring</small></span></a>
+      <a href="/" class="catalog-btn">☰ Katalog</a>
+      <form class="search" action="/" method="get">
+        <input name="q" id="q" placeholder="Mahsulot qidirish: iPhone 15, televizor, konditsioner..." autocomplete="off">
+        <button type="submit">Qidirish</button>
+      </form>
+      <nav class="nav-links">
+        <a href="/" data-nav="home"><span class="ico">🏬</span><span class="lbl">Katalog</span></a>
+        <a href="/index/" data-nav="index"><span class="ico">📊</span><span class="lbl">Narx indeksi</span></a>
+        <a href="/compare/" data-nav="compare"><span class="ico">⚖️</span><span class="lbl">Solishtirish</span><b class="count" id="cmp-count" hidden>0</b></a>
+      </nav>
+    </div>
+  </header>
+  <div class="cat-bar"><div class="container" id="cat-bar"></div></div>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Narx Indeks — 6 ta marketplace narxlari indeksi</span>
+      <span>Narxlar ma'lumot uchun. "Demo" belgisi — generatsiya qilingan narx.</span>
+    </div>
+  </footer>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

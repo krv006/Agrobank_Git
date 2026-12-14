@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block page %}index{% endblock %}
+{% block title %}Narx indeksi — Narx Indeks{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Bosh sahifa</a> / Narx indeksi</div>
+<div class="toolbar">
+  <h2>Marketplace narx indeksi<span class="muted" id="idx-meta"></span></h2>
+  <div class="sort"><select id="idx-category"><option value="">Barcha kategoriyalar</option></select></div>
+</div>
+<div class="index-cards" id="idx-cards"></div>
+
+<div class="panel">
+  <h2>Bozor o'rtachasiga nisbatan</h2>
+  <p class="sub" id="idx-method"></p>
+  <div class="chart-wrap" id="idx-chart"></div>
+</div>
+
+<div class="panel">
+  <h2>Kategoriyalar bo'yicha indeks</h2>
+  <p class="sub">Har bir katakcha: shu kategoriyada marketplace narxi bozor o'rtachasidan necha foiz farq qiladi (100 = o'rtacha). Ramka — kategoriyadagi eng arzon do'kon.</p>
+  <div style="overflow-x:auto"><table class="heat" id="heat"></table></div>
+  <div class="scale">Arzon <span class="grad"></span> Qimmat · 100 = bozor o'rtachasi</div>
+</div>
+{% endblock %}

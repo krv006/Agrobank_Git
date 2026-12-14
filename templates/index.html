@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Bitta mahsulot — 6 ta do'kon.<br>Eng arzonini bir zumda toping.</h1>
+    <p>Uzum, OLX, Olcha, Wildberries, Yandex Market va Chakana.uz narxlarini solishtiramiz va har bir marketplace uchun narx indeksini hisoblaymiz.</p>
+    <a href="/index/" class="cta">📊 Narx indeksini ko'rish</a>
+  </div>
+  <div class="hero-stats" id="hero-stats">
+    <div class="hero-stat"><b>—</b><span>mahsulot</span></div>
+    <div class="hero-stat"><b>—</b><span>kategoriya</span></div>
+    <div class="hero-stat"><b>—</b><span>marketplace</span></div>
+    <div class="hero-stat"><b>—</b><span>narx taklifi</span></div>
+  </div>
+</section>
+
+<div class="market-strip" id="market-strip"></div>
+
+<div class="layout">
+  <aside class="filters">
+    <h3>Filtrlar</h3>
+    <div class="filter-group">
+      <label class="t">Kategoriya</label>
+      <select id="f-category"><option value="">Barcha kategoriyalar</option></select>
+    </div>
+    <div class="filter-group">
+      <label class="t">Marketplace</label>
+      <select id="f-market"><option value="">Barchasi</option></select>
+    </div>
+    <div class="filter-group">
+      <label class="t">Narx (so'm)</label>
+      <div class="price-row">
+        <input type="number" id="f-min" placeholder="dan" min="0" step="10000">
+        <input type="number" id="f-max" placeholder="gacha" min="0" step="10000">
+      </div>
+    </div>
+    <div class="filter-group">
+      <label class="check"><input type="checkbox" id="f-multi"> Kamida 4 do'konda bor</label>
+    </div>
+    <button class="btn block" id="f-apply">Qo'llash</button>
+    <button class="btn ghost block" id="f-reset" style="margin-top:8px">Tozalash</button>
+  </aside>
+
+  <section>
+    <div class="toolbar">
+      <h2 id="list-title">Barcha mahsulotlar<span class="muted" id="list-count"></span></h2>
+      <div class="sort">
+        <select id="f-sort">
+          <option value="">Ommabop</option>
+          <option value="min_price">Avval arzonlari</option>
+          <option value="-min_price">Avval qimmatlari</option>
+          <option value="-offers_count">Ko'p do'konda</option>
+          <option value="name">Nomi bo'yicha</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"><div class="loading">Yuklanmoqda…</div></div>
+    <div class="load-more"><button class="btn ghost" id="more" hidden>Yana ko'rsatish</button></div>
+  </section>
+</div>
+{% endblock %}
